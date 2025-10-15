@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<div class="text-center p-5 rounded" style="background-color:#eef6ff;">
+  <h1>📚 Welcome to Book Buddies</h1>
+  <p class="lead">Collecting and distributing books to children in need.</p>
+  <a href="{{ url_for('donate') }}" class="btn btn-warning btn-lg mt-3">Donate Books</a>
+</div>
+
+<div class="row mt-5 text-center">
+  <div class="col-md-4"><h3>Collect</h3><p>Gather books from students and community.</p></div>
+  <div class="col-md-4"><h3>Track</h3><p>Keep record of all donations efficiently.</p></div>
+  <div class="col-md-4"><h3>Distribute</h3><p>Give books to children, students, or NGOs.</p></div>
+</div>
+{% endblock %}

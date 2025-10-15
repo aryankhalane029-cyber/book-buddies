@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<a class="btn btn-secondary mb-3" href="{{ url_for('admin_logout') }}">Logout</a>
+{% if rows %}
+<table class="table table-striped">
+  <thead><tr>
+    <th>#</th><th>Name</th><th>Contact</th><th>Book</th><th>Qty</th><th>When</th><th>Notes</th>
+  </tr></thead>
+  <tbody>
+    {% for r in rows %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <td>{{ r['donor_name'] }}</td>
+      <td>{{ r['donor_email'] }} / {{ r['donor_phone'] }}</td>
+      <td>{{ r['book_title'] }} by {{ r['book_author'] }}</td>
+      <td>{{ r['quantity'] }}</td>
+      <td>{{ r['timestamp'] }}</td>
+      <td>{{ r['notes'] }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>No donations found (or could not load Google Sheets).</p>
+{% endif %}
+{% endblock %}
